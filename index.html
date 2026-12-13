@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic Tac Toe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+</head><body>
+<canvas id="water" aria-hidden="true"></canvas>
+<main id="menu"><div id="home">
+  <h1 aria-label="Tic Tac Toe"><span>T</span><span>I</span><span>C</span><span>T</span><span>A</span><span>C</span><span>T</span><span>O</span><span>E</span></h1>
+  <nav><button id="computer" type="button">Play Now!</button><button id="friends" type="button">Play with Friends</button></nav>
+</div><form class="panel" id="names" hidden autocomplete="off"><h2>Who is playing?</h2><label>Player 1<input id="n1" maxlength="16"></label><label id="second">Player 2<input id="n2" maxlength="16" placeholder="Friend’s name"></label><button type="submit">Choose theme</button></form>
+<div class="panel" id="theme" hidden><h2>Choose your theme</h2><div class="themes"><button type="button" data-theme="beach" style="background-image:url(/beach.jpg);background-color:#fff"><span class="tag">Beach</span></button><button type="button" data-theme="seasons" style="background-image:url(/seasons.jpg);background-color:#fff"><span class="tag">Four Seasons</span></button><button type="button" data-theme="fruits" style="background-image:url(/fruits.jpg);background-color:#fff"><span class="tag">Fruits</span></button><button type="button" data-theme="tropical" style="background-image:url(/tropical.jpg);background-color:#fff"><span class="tag">Tropical</span></button></div></div></main>
+<section id="game" hidden><span class="tag" id="status" role="status" aria-live="polite"></span>
+<div class="stage"><div class="p" id="a"></div><div class="board" id="board" role="group" aria-label="Game board"></div><div class="p" id="b"></div></div>
+<div class="row actions" id="actions"><button type="button" class="again" id="again" hidden>Play again</button><button type="button" class="change" id="change">Change theme</button><button type="button" class="home" id="homeBtn">Home</button></div></section>
+<script type="module" src="/src/main.js"></script>
+</body></html>
