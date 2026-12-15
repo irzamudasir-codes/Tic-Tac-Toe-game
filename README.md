@@ -1,82 +1,79 @@
-# Tic Tac Toe (C++ → WebAssembly)
+# 🎮 Tic Tac Toe
 
-Status: **Step 2 of 3 done** (all screens built and connected to the C++ engine).
-Step 3 (device-width checks, screenshot comparison, Vercel) comes next.
+A colourful, responsive Tic Tac Toe web app with animated water effects and four hand-picked themes. It started as a C++ console project in my second semester and grew into a fully designed game.
 
-## Run it
+**▶ Play it live:** https://tic-tac-toe-game-seven-dun.vercel.app/
 
-```
+## ✨ Features
+
+- **Play Now:** play against the computer, which picks random moves. X and O are assigned randomly each round.
+- **Play with Friends:** two players on one device, each with their own name.
+- **Round scores:** wins add up across rounds until you go back home or refresh.
+- **Smart tie detection:** a round ends in a tie as soon as neither player can possibly win, without waiting for the board to fill.
+- **Four themes:** Beach, Four Seasons, Fruits and Tropical. Switch any time without losing your game.
+- **Opaque board over a clear theme:** the board stays easy to read while the artwork shows around it.
+- **Animated home screen:** a live WebGL water-and-light effect behind the logo and buttons.
+- **Responsive design:** built for phones, tablets and desktops.
+- **Keyboard friendly:** keys 1-9 place a move.
+
+## 🕹️ How to play
+
+1. Choose **Play Now** or **Play with Friends**.
+2. Enter your name(s) and pick a theme.
+3. Get three in a row (across, down or diagonally) to win the round.
+4. Use **Play again** for another round, **Change theme** to swap the background, or **Home** to start fresh.
+
+## 🧰 Tech stack
+
+| Part | Technology |
+| --- | --- |
+| Game logic | C++ (OOP: `Game` class composed of `Player` objects, plus a `Board` class) |
+| Frontend | HTML, CSS, JavaScript |
+| Water effect | WebGL fragment shader |
+| Design | Custom colour palette, tile logo and four hand-picked themes |
+| Hosting | Vercel |
+
+<!-- Check before publishing: if the C++ logic is compiled to WebAssembly (Emscripten), add that to the table. -->
+
+## 🚀 Run it locally
+
+**Web app**
+
+```bash
+git clone https://github.com/irzamudasir-codes/Tic-Tac-Toe-game.git
+cd Tic-Tac-Toe-game
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build into dist/
-npm run preview    # serve dist/ locally
+npm run dev
 ```
 
-## Folder layout
+<!-- Replace these commands with the ones your project really uses. -->
 
-```
-cpp/
-  tictactoe_core.hpp          your Player + Board + the new GameEngine (no cin/cout)
-  bindings.cpp                Embind: what JavaScript can call
-  tictactoe_cli_original.cpp  your original console game, untouched
-scripts/build-wasm.mjs        runs emcc (works on Windows, Mac, Linux)
-src/wasm/                     tictactoe.js + tictactoe.wasm  (built output, commit it)
-index.html                    Home, names, theme picker and game screen (your design's markup)
-src/style.css                 your design's CSS + responsive rules
-src/water.js                  your animated WebGL water, unchanged
-src/app.js                    screens, routing, input/output (no game rules)
-src/main.js                   loads the WebAssembly and starts the app
-public/                       beach.jpg, seasons.jpg, fruits.jpg, tropical.jpg
-tests/engine.test.mjs         31 engine tests, incl. every possible game
-tests/ui.test.mjs             clicks through the real screens
-package.json
+**Original C++ console version**
+
+```bash
+g++ -std=c++11 tictactoe.cpp -o tictactoe
+./tictactoe
 ```
 
-Because `src/wasm/` is committed, Vercel does **not** need Emscripten.
-You only need Emscripten when you change the C++.
+## 📖 The story behind it
 
-## Install Emscripten (Windows)
+I wrote the first version in my second semester, right after learning **composition in OOP**. It began as logic scribbles in a small notebook and became a console game with a `Game` class that manages `Player` objects. Now that the semester is over, I rebuilt it as a web app to try my UI/UX design skills: a custom tile logo, a colour palette, four themes I searched for and chose myself, and animated water behind the menu.
 
-1. Download https://github.com/emscripten-core/emsdk/archive/refs/heads/main.zip
-   and unzip it to a short path such as `C:\emsdk` (or `git clone https://github.com/emscripten-core/emsdk.git C:\emsdk`).
-2. Open **Command Prompt** (cmd) and run:
-   ```
-   cd C:\emsdk
-   emsdk install latest
-   emsdk activate latest
-   emsdk_env.bat
-   emcc --version
-   ```
-3. `emsdk_env.bat` only affects the terminal you ran it in. Run it again in any new
-   terminal before `npm run build:wasm` (or use the VS Code terminal after running it
-   once there). PowerShell: `.\emsdk_env.ps1` (needs the same execution-policy fix you used for npm).
+### What I learned
 
-Mac/Linux: same steps with `./emsdk install latest`, `./emsdk activate latest`, `source ./emsdk_env.sh`.
+- Composition and clean class design in C++
+- Detecting a draw early by checking every possible remaining move
+- Designing a consistent visual system (colour, type, spacing) across screens
+- Making a game feel good on both phones and desktops
 
-## Commands
+## 🗺️ Ideas for the future
 
-```
-npm run build:wasm   # rebuild src/wasm/tictactoe.js + .wasm for the web app
-npm test             # rebuild a Node test build and run all tests
-```
+- Smarter computer opponent with difficulty levels
+- Sound effects
+- Win highlight animation
+- Online multiplayer
 
-## Engine API (what the page will call)
+## 👩‍💻 Author
 
-| Call | Meaning |
-|---|---|
-| `new GameEngine()` | create the engine once |
-| `newMatch(vsComputer, name1, name2)` | start a match, scores to 0. Blank names → Player 1 / Player 2. vs computer: opponent is "Computer" |
-| `startRound()` | **Play again**: clears board only. Vs computer X/O are re-randomised, X starts |
-| `play(position)` | human move, position 1-9 (your numbering). `false` if taken, round over, or computer's turn |
-| `computerMove()` | computer plays a random empty cell, returns its position (0 if not its turn) |
-| `isComputerTurn()` | true while the page should wait ~600 ms and block clicks |
-| `status()` | `"playing"`, `"won"` or `"tie"` |
-| `currentPlayer()` | 1 or 2 (0 when the round is over) |
-| `winnerPlayer()` | 1, 2, or 0 |
-| `name(1\|2)`, `wins(1\|2)`, `mark(1\|2)`, `ties()` | cards and scores |
-| `boardString()` | 9 chars row by row: `X`, `O`, `-` |
-| `positionForCell(i)`, `cellForPosition(p)` | map drawn cell 0-8 ↔ your position 1-9 |
-| `resetAll()` | Home: forget everything |
-
-Position numbers (your design): 1 top-left, 2 middle-left, 3 bottom-left, 4 bottom-middle,
-5 bottom-right, 6 middle-right, 7 top-right, 8 top-middle, 9 centre.
+**Irza Mudasir**, CIS student at NED University, passionate about web development, UI/UX and design.
+[GitHub](https://github.com/irzamudasir-codes) · [LinkedIn](https://www.linkedin.com/in/irza-mudasir-539b79379)
